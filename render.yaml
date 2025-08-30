@@ -1,0 +1,13 @@
+# Render.com deployment configuration
+[build]
+  command = "pip install -r requirements-render.txt"
+
+[start]
+  command = "python app.py"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET,POST,OPTIONS"
+    Access-Control-Allow-Headers = "*"

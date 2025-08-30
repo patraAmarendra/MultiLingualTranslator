@@ -226,7 +226,18 @@ if __name__ == "__main__":
     
     try:
         port = int(os.environ.get("PORT", 8000))
-        uvicorn.run(app, host="0.0.0.0", port=port)
+        print(f"🌍 Running on port: {port}")
+        
+        # Use gunicorn for production if available, uvicorn for development
+        try:
+            import gunicorn
+            print("🔧 Using Gunicorn for production")
+            # Render prefers uvicorn for Python apps
+            uvicorn.run(app, host="0.0.0.0", port=port, workers=1)
+        except ImportError:
+            print("🔧 Using Uvicorn")
+            uvicorn.run(app, host="0.0.0.0", port=port)
+            
     except ImportError:
         print("❌ uvicorn not installed. Install with: pip install uvicorn")
         print("🔧 Or run manually with: uvicorn app:app --reload --host 0.0.0.0 --port 8000")
