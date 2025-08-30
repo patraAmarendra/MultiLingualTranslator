@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English to Hindi/Odia Translator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .language-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            padding: 15px 20px;
+            background: #f8f9fb;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .lang-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .input-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .input-area:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .examples {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .example-btn {
+            background: #f8f9fb;
+            border: 2px solid #e1e8ed;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .example-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .translate-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            display: block;
+            margin: 30px auto;
+        }
+
+        .translate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .translate-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .output-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fb;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            display: none;
+        }
+
+        .output-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+            min-height: 60px;
+            word-wrap: break-word;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            font-family: inherit;
+        }
+
+        .output-text.loading {
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .output-text.error {
+            color: #e74c3c;
+            background: #ffeaea;
+            border-color: #e74c3c;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            display: none;
+        }
+
+        .copy-btn:hover {
+            background: #219a52;
+        }
+
+        .status {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #e1e8ed;
+        }
+
+        .config-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #0066cc;
+        }
+
+        @media (max-width: 600px) {
+            .language-buttons {
+                flex-direction: column;
+            }
+            
+            .examples {
+                justify-content: center;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 English → Hindi/Odia Translator</h1>
+            <p>Powered by IndicTrans2 AI Model</p>
+        </div>
+
+        <div class="content">
+            <div class="config-info" id="configInfo">
+                🔧 <strong>Configuration:</strong> 
+                <span id="apiUrl">Loading...</span>
+            </div>
+
+            <!-- Language Selection -->
+            <div class="section">
+                <span class="label">Select Target Language:</span>
+                <div class="language-buttons">
+                    <div class="lang-btn active" id="hindi-btn">
+                        🇮🇳 हिंदी (Hindi)
+                    </div>
+                    <div class="lang-btn" id="odia-btn">
+                        🇮🇳 ଓଡ଼ିଆ (Odia)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Text -->
+            <div class="section">
+                <label class="label" for="inputText">Enter English Text:</label>
+                <textarea 
+                    id="inputText" 
+                    class="input-area"
+                    placeholder="Type your English text here... 
+
+You can enter multiple lines of text.
+For example:
+Hello, how are you?
+Good morning!
+Have a nice day!"
+                    rows="6"
+                ></textarea>
+                
+                <!-- Example Buttons -->
+                <div class="examples">
+                    <div class="example-btn" data-text="Hello, how are you?">👋 Simple Greeting</div>
+                    <div class="example-btn" data-text="India should be a global leader in technology.">🚀 Technology</div>
+                    <div class="example-btn" data-text="Good morning!&#10;Have a wonderful day!">🌅 Multi-line Greeting</div>
+                    <div class="example-btn" data-text="Welcome to India.&#10;&#10;This is a beautiful country.&#10;We hope you enjoy your stay.">📝 Paragraph Text</div>
+                </div>
+            </div>
+
+            <!-- Translate Button -->
+            <button class="translate-button" id="translateBtn">
+                ✨ Translate Text
+            </button>
+
+            <!-- Output Section -->
+            <div class="output-section" id="outputSection">
+                <span class="label" id="outputLabel">Hindi Translation:</span>
+                <div class="output-text" id="output">
+                    Your translation will appear here...
+                </div>
+                <button class="copy-btn" id="copyBtn">📋 Copy Translation</button>
+            </div>
+        </div>
+
+        <div class="status">
+            <p>English to Hindi/Odia Translator | Powered by IndicTrans2 AI Model</p>
+            <p>API Status: <span id="apiStatus">Checking...</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Change this URL when deploying
+        const API_CONFIGS = {
+            development: 'http://localhost:8000',
+            production: 'https://your-backend-api.railway.app' // Replace with your deployed backend URL
+        };
+        
+        // Auto-detect environment
+        const isDevelopment = window.location.hostname === 'localhost' || 
+                            window.location.hostname === '127.0.0.1' ||
+                            window.location.hostname === '';
+        
+        const API_BASE_URL = isDevelopment ? API_CONFIGS.development : API_CONFIGS.production;
+        
+        // Global variables
+        let currentLanguage = 'hindi';
+
+        // Wait for page to load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        function initializePage() {
+            // Show current configuration
+            document.getElementById('apiUrl').textContent = `API: ${API_BASE_URL}`;
+            
+            // Check API status
+            checkAPIStatus();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            console.log('Page initialized successfully');
+            console.log('API Base URL:', API_BASE_URL);
+        }
+
+        function setupEventListeners() {
+            // Language buttons
+            document.getElementById('hindi-btn').addEventListener('click', function() {
+                selectLanguage('hindi');
+            });
+            
+            document.getElementById('odia-btn').addEventListener('click', function() {
+                selectLanguage('odia');
+            });
+
+            // Example buttons
+            document.querySelectorAll('.example-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    // Decode HTML entities for newlines
+                    const decodedText = text.replace(/&#10;/g, '\n');
+                    document.getElementById('inputText').value = decodedText;
+                });
+            });
+
+            // Translate button
+            document.getElementById('translateBtn').addEventListener('click', function() {
+                translateText();
+            });
+
+            // Copy button
+            document.getElementById('copyBtn').addEventListener('click', function() {
+                copyToClipboard();
+            });
+
+            // Enter key support
+            document.getElementById('inputText').addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    translateText();
+                }
+            });
+        }
+
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update button states
+            document.getElementById('hindi-btn').classList.remove('active');
+            document.getElementById('odia-btn').classList.remove('active');
+            
+            if (lang === 'hindi') {
+                document.getElementById('hindi-btn').classList.add('active');
+                document.getElementById('outputLabel').textContent = 'Hindi Translation:';
+            } else {
+                document.getElementById('odia-btn').classList.add('active');
+                document.getElementById('outputLabel').textContent = 'Odia Translation:';
+            }
+            
+            console.log('Language selected:', lang);
+        }
+
+        async function translateText() {
+            const inputText = document.getElementById('inputText').value.trim();
+            const outputElement = document.getElementById('output');
+            const outputSection = document.getElementById('outputSection');
+            const translateBtn = document.getElementById('translateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // Validation
+            if (!inputText) {
+                alert('Please enter some text to translate!');
+                return;
+            }
+
+            try {
+                // Show loading state
+                translateBtn.disabled = true;
+                translateBtn.textContent = '🔄 Translating...';
+                outputSection.style.display = 'block';
+                outputElement.textContent = 'Translating your text...';
+                outputElement.className = 'output-text loading';
+                copyBtn.style.display = 'none';
+
+                // Make API request
+                const endpoint = currentLanguage === 'hindi' ? '/translate/hindi' : '/translate/odia';
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: inputText
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                // Display result
+                let translatedText;
+                if (currentLanguage === 'hindi') {
+                    translatedText = data.hindi;
+                } else {
+                    translatedText = data.odia;
+                }
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                outputElement.textContent = translatedText;
+                outputElement.className = 'output-text';
+                copyBtn.style.display = 'inline-block';
+
+                console.log('Translation successful:', data);
+
+            } catch (error) {
+                console.error('Translation error:', error);
+                outputElement.textContent = `❌ Translation failed: ${error.message}. 
+
+Possible issues:
+• Backend API is not running
+• Network connection problem  
+• API URL configuration error
+
+Current API: ${API_BASE_URL}`;
+                outputElement.className = 'output-text error';
+                copyBtn.style.display = 'none';
+            } finally {
+                // Reset button state
+                translateBtn.disabled = false;
+                translateBtn.textContent = '✨ Translate Text';
+            }
+        }
+
+        async function copyToClipboard() {
+            const outputText = document.getElementById('output').textContent;
+            
+            try {
+                await navigator.clipboard.writeText(outputText);
+                
+                // Visual feedback
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = '#27ae60';
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Copy failed:', error);
+                alert('Failed to copy text. Please select and copy manually.');
+            }
+        }
+
+        async function checkAPIStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    document.getElementById('apiStatus').innerHTML = '🟢 Online';
+                    document.getElementById('apiStatus').style.color = '#27ae60';
+                } else {
+                    throw new Error('API not healthy');
+                }
+            } catch (error) {
+                document.getElementById('apiStatus').innerHTML = '🔴 Offline';
+                document.getElementById('apiStatus').style.color = '#e74c3c';
+                console.error('API Status Check Failed:', error);
+                
+                // Show helpful error message
+                if (!isDevelopment) {
+                    document.getElementById('configInfo').innerHTML = 
+                        `⚠️ <strong>Backend Offline:</strong> Please ensure your backend is deployed and the API URL is correct.`;
+                    document.getElementById('configInfo').style.backgroundColor = '#fff3cd';
+                    document.getElementById('configInfo').style.color = '#856404';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

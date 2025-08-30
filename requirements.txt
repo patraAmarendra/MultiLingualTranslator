@@ -1,0 +1,10 @@
+transformers
+datasets
+sentencepiece
+torch
+fastapi
+uvicorn
+indic-transliteration
+pandas
+sacremoses
+protobuf

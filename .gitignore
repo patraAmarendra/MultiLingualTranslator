@@ -1,0 +1,171 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch models and checkpoints (selective)
+# Include essential model files for deployment
+models/
+
+# Exclude large binary model files but keep config
+*.pth
+*.pt
+*.safetensors
+*.bin
+training_args.bin
+optimizer.pt
+scheduler.pt
+rng_state.pth
+
+# Keep essential model configuration files
+!models/*/config.json
+!models/*/tokenizer_config.json
+!models/*/generation_config.json
+!models/*/special_tokens_map.json
+!models/*/vocab.json
+!models/*/source.spm
+!models/*/target.spm
+
+# Include model info for deployment
+!models/model_info.json
+!models/README.md
+
+# Model artifacts and caches
+.cache/
+huggingface_cache/
+transformers_cache/
+torch_extensions/
+
+# Training artifacts
+logs/
+*.log
+runs/
+tb_logs/
+wandb/
+mlruns/
+training_args.bin
+trainer_state.json
+optimizer.pt
+scheduler.pt
+rng_state.pth
+
+# Data files (sensitive or large datasets)
+data/
+datasets/
+*.csv
+*.json
+*.jsonl
+*.txt
+*.tsv
+!requirements.txt
+!readme.md
+!README.md
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.vim/
+.emacs.d/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment and configuration files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+config.json
+secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# API keys and credentials
+api_keys.txt
+credentials.json
+service-account-key.json
+.secrets/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Docker
+.dockerignore
+Dockerfile.dev
+docker-compose.dev.yml
+
+# Coverage and testing
+.coverage
+.pytest_cache/
+.tox/
+.coverage.*
+htmlcov/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Package files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Large files that shouldn't be in version control
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
