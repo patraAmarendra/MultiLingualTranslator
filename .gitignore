@@ -5,6 +5,15 @@ ENV/
 .venv/
 .env/
 
+# Backup and temporary files
+backup_files/
+temp/
+tmp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
 # Python
 __pycache__/
 *.py[cod]
